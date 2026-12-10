@@ -9,13 +9,12 @@ Third year ECE student @ Duke University hailing from Toronto, with demonstrated
 
 ## Stuff I like
 
-Analog Discovery 1, Tektronix DPO1504, OPA2134
-
-## Interests
-
-* Messing around in FL Studio
-* Playing Mendelssohn
-* Doing a DFS through the depths of Wikipedia
+- Analog Discovery 1
+- Tektronix DPO1504
+- OPA2134
+- Messing around in FL Studio
+- Playing Mendelssohn
+- Doing a DFS through the depths of Wikipedia
 
 ## Contact
 
