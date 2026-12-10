@@ -1,0 +1,15 @@
+{{/* Grid of clickable project cards. Pass the Projects section page. */}}
+<div class="project-grid">
+{{ range .Pages.ByWeight }}
+  <a class="project-card" href="{{ .RelPermalink }}">
+    <div class="project-thumb">
+      {{ with .Resources.GetMatch .Params.image }}
+        {{ $t := .Fill "600x600 Center webp" }}
+        <img src="{{ $t.RelPermalink }}" alt="" loading="lazy">
+      {{ end }}
+    </div>
+    <h2>{{ .Title }}</h2>
+    <p>{{ .Summary | plainify }}</p>
+  </a>
+{{ end }}
+</div>

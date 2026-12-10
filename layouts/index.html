@@ -1,24 +1,38 @@
 {{ define "main" }}
 
-<h1>About</h1>
+<h1 class="home-name">John Hu</h1>
+<p class="home-tagline">{{ .Site.Params.description }}</p>
 
-<p>
-Hi! I'm John Hu, a third year Electrical Engineering student @ <a href="https://www.duke.edu/" target="_blank" rel="noopener">Duke</a> with strong interests in EVs, power electronics, and analog circuit design.
-I also act as the club president for Duke Hyperloop, where I lead, organize, and work with a team of students to make a concept Hyperloop system.
-<a href="{{ "about/" | relURL }}">(more)</a>
-</p>
-<br/>
+<h2>About me</h2>
 
-<h1>Projects</h1>
+{{ with .Site.GetPage "/about" }}
+  {{ .Summary }}
+  <details class="more">
+    <summary>More about me</summary>
+    {{ .ContentWithoutSummary }}
+  </details>
+{{ end }}
 
-<ul>
-  <li><strong>Scara Robot Arm</strong> — small-scale SCARA with a 5:1 reduction, NEMA 17s, GT2 belt, lead screw Z, Arduino Uno + CNC shield.</li>
-  <li><strong>Miniature Cycloidal Drive</strong> — compact high-ratio gearbox modeled in Fusion 360, printed in PLA, AliExpress bearings.</li>
-  <li><strong>FPGA Dev with Tang Nano</strong> — Verilog LED blink on a Sipeed Tang Nano, Gowin toolchain.</li>
-</ul>
-<br/>
+<h2>Skills</h2>
 
-<h1>Latest posts</h1>
+{{ range hugo.Data.skills.groups }}
+<div class="skills-group">
+  <h3>{{ .name }}</h3>
+  <ul class="skills">
+    {{ range .items }}
+    <li class="skill">{{ with .icon }}<img src="{{ printf "icons/%s" . | relURL }}" alt="" loading="lazy">{{ end }}{{ .name }}</li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}
+
+<h2>Projects</h2>
+
+{{ with .Site.GetPage "/projects" }}
+  {{ partial "project-grid.html" . }}
+{{ end }}
+
+<h2>Latest posts</h2>
 
 <div class="posts-list">
 {{ with .Site.GetPage "/posts" }}
@@ -34,7 +48,7 @@ I also act as the club president for Duke Hyperloop, where I lead, organize, and
 {{ end }}
 </div>
 
-<h1>Latest photos</h1>
+<h2>Latest photos</h2>
 
 <div class="image-grid">
 {{ with .Site.GetPage "/photos" }}

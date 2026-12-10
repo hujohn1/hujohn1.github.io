@@ -1,0 +1,27 @@
+# Skills shown on the home page. "icon" is a file in static/icons/ (leave it out for a text-only chip).
+
+[[groups]]
+name = "Hardware & EDA"
+items = [
+  { name = "KiCad", icon = "kicad.svg" },
+  { name = "Altium" },
+  { name = "LTspice", icon = "ltspice.svg" },
+  { name = "Fusion 360", icon = "fusion.svg" },
+  { name = "STM32", icon = "stmicroelectronics.svg" },
+  { name = "Arduino", icon = "arduino.svg" },
+  { name = "ESP32", icon = "espressif.svg" },
+  { name = "Verilog" },
+  { name = "ANSYS", icon = "ansys.svg" },
+]
+
+[[groups]]
+name = "Programming"
+items = [
+  { name = "Python", icon = "python.svg" },
+  { name = "C", icon = "c.svg" },
+  { name = "C++", icon = "cplusplus.svg" },
+  { name = "Java", icon = "openjdk.svg" },
+  { name = "MATLAB / Simulink" },
+  { name = "Linux", icon = "linux.svg" },
+]
+

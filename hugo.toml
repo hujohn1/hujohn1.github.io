@@ -7,13 +7,17 @@ theme = 'hugo-theme-console'
   path = "github.com/mrmierzejewski/hugo-theme-console"
 
 [params]
-  description = "Engineering student at Duke. Mechatronics, power electronics, analog circuits, and building things."
+  description = "Electrical Engineering Student, Idealist, Editor"
   animateStyle = "animate-fade-up"
   titleCutting = true
 
+  # Credit shown under the sidebar picture. Paste the original post link into photoCreditURL.
+  photoCredit = "Still from Serial Experiments Lain (1998), Triangle Staff"
+  photoCreditURL = ""
+
 [[params.navlinks]]
-  name = "About"
-  url = "/about/"
+  name = "Projects"
+  url = "/projects/"
 
 [[params.navlinks]]
   name = "Posts"
@@ -33,3 +37,18 @@ theme = 'hugo-theme-console'
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+[[params.sociallinks]]
+  name = "GitHub"
+  url = "https://github.com/hujohn1"
+
+[[params.sociallinks]]
+  name = "LinkedIn"
+  url = "https://www.linkedin.com/in/johnhu2/"
+
+[[params.sociallinks]]
+  name = "YouTube"
+  url = "https://www.youtube.com/@hujohn1"
+
+[[params.sociallinks]]
+  name = "X"
+  url = "https://x.com/JohnHu314686"
