@@ -287,38 +287,3 @@ iframe { background: #fff; }
 .skill:hover img { filter: grayscale(0); }
 .skill img { filter: grayscale(1) brightness(1.6); }
 .skill:hover img { filter: grayscale(0); }
-
-/* Hovered text wobbles: a quick tilt-and-lift, then settles slightly raised. */
-@keyframes wobble {
-    0%   { transform: translateY(0) rotate(0); }
-    25%  { transform: translateY(-2px) rotate(-2deg); }
-    50%  { transform: translateY(-2px) rotate(1.5deg); }
-    75%  { transform: translateY(-2px) rotate(-0.75deg); }
-    100% { transform: translateY(-2px) rotate(0); }
-}
-.sidebar li a,
-.sidebar-title,
-.skill,
-.project-card h2,
-.posts-list h1 a,
-details.more summary {
-    display: inline-block;
-    transition: color 0.2s ease;
-}
-.sidebar li a:hover,
-.sidebar-title:hover,
-.skill:hover,
-.project-card:hover h2,
-.posts-list h1 a:hover,
-details.more summary:hover {
-    animation: wobble 0.45s ease-out forwards;
-    color: #ffffff;
-}
-@media (prefers-reduced-motion: reduce) {
-    .sidebar li a:hover,
-    .sidebar-title:hover,
-    .skill:hover,
-    .project-card:hover h2,
-    .posts-list h1 a:hover,
-    details.more summary:hover { animation: none; }
-}
