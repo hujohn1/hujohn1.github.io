@@ -1,4 +1,4 @@
-/* Dark palette: near-black navy, electric-blue accent to match the sidebar picture. Overrides the console theme's variables. */
+/* Greyscale palette: near-black background, white accent. Pictures regain color on hover. Overrides the console theme's variables. */
 :root,
 :root:not(.x) {
     --global-font-size: 17px;
@@ -8,31 +8,31 @@
     --mono-font-stack: "Roboto Mono", Menlo, Consolas, monospace;
     --page-width: 46em;
     --display-h1-decoration: none;
-    --background-color: #060a14;
-    --font-color: #d5dfec;
-    --global-font-color: #d5dfec;
-    --invert-font-color: #060a14;
-    --primary-color: #4cc9ff;
-    --secondary-color: #8fa3bd;
-    --tertiary-color: #5d7290;
+    --background-color: #0b0b0c;
+    --font-color: #d9d9d9;
+    --global-font-color: #d9d9d9;
+    --invert-font-color: #0b0b0c;
+    --primary-color: #f2f2f2;
+    --secondary-color: #9b9b9b;
+    --tertiary-color: #6e6e6e;
     --error-color: #f87171;
-    --progress-bar-background: #18233a;
-    --progress-bar-fill: #4cc9ff;
-    --code-bg-color: #0f1828;
-    --block-background-color: #0f1828;
-    --line-color: rgba(143, 163, 189, 0.22);
-    --heading-color: #f2f6fb;
+    --progress-bar-background: #222222;
+    --progress-bar-fill: #f2f2f2;
+    --code-bg-color: #161616;
+    --block-background-color: #161616;
+    --line-color: rgba(255, 255, 255, 0.14);
+    --heading-color: #fafafa;
 }
 
 @media (prefers-color-scheme: light) {
     :root {
-        --background-color: #060a14;
-        --font-color: #d5dfec;
-        --invert-font-color: #060a14;
-        --primary-color: #4cc9ff;
-        --secondary-color: #8fa3bd;
-        --tertiary-color: #5d7290;
-        --code-bg-color: #0f1828;
+        --background-color: #0b0b0c;
+        --font-color: #d9d9d9;
+        --invert-font-color: #0b0b0c;
+        --primary-color: #f2f2f2;
+        --secondary-color: #9b9b9b;
+        --tertiary-color: #6e6e6e;
+        --code-bg-color: #161616;
     }
 }
 
@@ -51,8 +51,9 @@ body::before {
     inset: 0;
     z-index: -1;
     background:
-        linear-gradient(rgba(6, 10, 20, 0.80), rgba(6, 10, 20, 0.92)),
+        linear-gradient(rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0.92)),
         var(--bg-image, none) center / cover no-repeat;
+    filter: grayscale(1);
 }
 
 /* Headings: plain bold sans, no terminal underline decoration. */
@@ -67,7 +68,7 @@ h2 { font-size: 1.3rem; }
 h3 { font-size: 1.1rem; }
 
 a { color: var(--primary-color); text-decoration: underline; text-underline-offset: 3px; }
-a:hover { background: none; color: #9be0ff; }
+a:hover { background: none; color: #ffffff; }
 
 code, pre { font-family: var(--mono-font-stack); }
 
@@ -219,7 +220,7 @@ iframe { background: #fff; }
     padding: 0.5rem 0.6rem;
     font-size: 0.72rem;
     line-height: 1.35;
-    color: #e8eef7;
+    color: #eeeeee;
     background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
     border-radius: 0 0 10px 10px;
     opacity: 0;
@@ -243,13 +244,13 @@ iframe { background: #fff; }
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(15, 24, 40, 0.7);
+    background: rgba(24, 24, 24, 0.7);
     border-radius: 6px 6px 0 0;
     overflow: hidden;
     border-bottom: 1px solid var(--line-color);
     margin-bottom: 1rem;
 }
-.project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease, filter 0.3s ease; }
 .project-card:hover .project-thumb img { transform: scale(1.04); }
 .project-card:hover .project-thumb { border-bottom-color: var(--primary-color); }
 .project-card h2 {
@@ -264,13 +265,60 @@ iframe { background: #fff; }
 
 /* Name and tagline in the accent color, like a terminal glow. */
 .home-name { color: var(--primary-color); }
-.home-tagline { color: #dbeefe; font-family: var(--display-font); font-weight: 600; font-size: 1.2rem; }
+.home-tagline { color: #e6e6e6; font-family: var(--display-font); font-weight: 600; font-size: 1.2rem; }
 .posts-list h1 a { color: var(--heading-color); text-decoration: none; }
 .posts-list h1 a:hover { color: var(--primary-color); }
 .posts-list .date { color: var(--primary-color); opacity: 0.75; }
 
-/* Logos whose brand color is too dark to see on the dark background: show them light. */
-.skill img[src$="stmicroelectronics.svg"],
-.skill img[src$="openjdk.svg"],
-.skill img[src$="ansys.svg"],
-.skill img[src$="kicad.svg"] { filter: brightness(0) invert(0.85); }
+
+/* Greyscale until hovered: pictures and logos show their real colors under the pointer. */
+.sidebar-photo,
+.project-thumb img,
+.image-grid img,
+.content img,
+.skill img {
+    filter: grayscale(1);
+    transition: filter 0.3s ease;
+}
+.sidebar-photo-wrap:hover .sidebar-photo,
+.project-card:hover .project-thumb img,
+.image-grid a:hover img,
+.content img:hover,
+.skill:hover img { filter: grayscale(0); }
+.skill img { filter: grayscale(1) brightness(1.6); }
+.skill:hover img { filter: grayscale(0); }
+
+/* Hovered text wobbles: a quick tilt-and-lift, then settles slightly raised. */
+@keyframes wobble {
+    0%   { transform: translateY(0) rotate(0); }
+    25%  { transform: translateY(-2px) rotate(-2deg); }
+    50%  { transform: translateY(-2px) rotate(1.5deg); }
+    75%  { transform: translateY(-2px) rotate(-0.75deg); }
+    100% { transform: translateY(-2px) rotate(0); }
+}
+.sidebar li a,
+.sidebar-title,
+.skill,
+.project-card h2,
+.posts-list h1 a,
+details.more summary {
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+.sidebar li a:hover,
+.sidebar-title:hover,
+.skill:hover,
+.project-card:hover h2,
+.posts-list h1 a:hover,
+details.more summary:hover {
+    animation: wobble 0.45s ease-out forwards;
+    color: #ffffff;
+}
+@media (prefers-reduced-motion: reduce) {
+    .sidebar li a:hover,
+    .sidebar-title:hover,
+    .skill:hover,
+    .project-card:hover h2,
+    .posts-list h1 a:hover,
+    details.more summary:hover { animation: none; }
+}
