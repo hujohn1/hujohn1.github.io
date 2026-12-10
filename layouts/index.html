@@ -10,6 +10,25 @@
   </details>
 {{ end }}
 
+<h2>Projects</h2>
+
+{{ with .Site.GetPage "/projects" }}
+  {{ partial "project-grid.html" . }}
+{{ end }}
+
+<h2>Timeline</h2>
+
+<ol class="timeline">
+  {{ range hugo.Data.timeline.items }}
+  <li class="timeline-item">
+    <span class="timeline-date">{{ .date }}</span>
+    <span class="timeline-title">{{ .title }}</span>
+    <span class="timeline-org">{{ .org }}</span>
+    {{ with .note }}<span class="timeline-note">{{ . }}</span>{{ end }}
+  </li>
+  {{ end }}
+</ol>
+
 <h2>Skills</h2>
 
 {{ range hugo.Data.skills.groups }}
@@ -23,12 +42,6 @@
 </div>
 {{ end }}
 
-<h2>Projects</h2>
-
-{{ with .Site.GetPage "/projects" }}
-  {{ partial "project-grid.html" . }}
-{{ end }}
-
 <h2>Latest posts</h2>
 
 <div class="posts-list">
@@ -38,7 +51,7 @@
             <p>
                 <div class="date">{{ .Date | time.Format ":date_medium" }}</div>
                 <h1><a href="{{ .Permalink }}" title="{{ .Title }}">{{ .Title }}</a></h1>
-                
+
             </p>
         </div>
     {{ end }}

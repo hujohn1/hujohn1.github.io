@@ -7,7 +7,7 @@ theme = 'hugo-theme-console'
   path = "github.com/mrmierzejewski/hugo-theme-console"
 
 [params]
-  description = "Electrical Engineering Student, Idealist, Editor"
+  description = "Electrical Engineering Student, Designer, Humanist"
   animateStyle = "animate-fade-up"
   titleCutting = true
 

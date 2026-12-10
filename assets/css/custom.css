@@ -183,6 +183,7 @@ iframe { background: #fff; }
 
 /* Skills: tool chips with brand icons. */
 .skills-group { margin-bottom: 1rem; }
+.skills-group + h2 { margin-top: 2.5rem; }
 .skills-group h3 {
     font-size: 0.8rem;
     font-weight: 700;
@@ -198,7 +199,7 @@ iframe { background: #fff; }
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.2rem 0.9rem 0.2rem 0;
+    padding: 0.2rem 0.6rem 0.2rem 0;
     border: 0;
     border-radius: 999px;
     background: transparent;
@@ -287,19 +288,174 @@ iframe { background: #fff; }
 .posts-list .date { color: var(--primary-color); opacity: 0.75; }
 
 
-/* Greyscale until hovered: pictures and logos show their real colors under the pointer. */
+/* Greyscale until hovered: the sidebar picture and logos show their real colors under the pointer. */
 .sidebar-photo,
-.project-thumb img,
-.image-grid img,
-.content img,
 .skill img {
     filter: grayscale(1);
     transition: filter 0.3s ease;
 }
 .sidebar-photo-wrap:hover .sidebar-photo,
-.project-card:hover .project-thumb img,
-.image-grid a:hover img,
-.content img:hover,
 .skill:hover img { filter: grayscale(0); }
 .skill img { filter: grayscale(1) brightness(1.6); }
 .skill:hover img { filter: grayscale(0); }
+
+/* Outline around pictures */
+.sidebar-photo,
+.project-thumb,
+.image-grid img,
+.content figure img {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-sizing: border-box;
+}
+.project-card:hover .project-thumb,
+.image-grid a:hover img { border-color: var(--primary-color); }
+
+/* Sidebar picture as a music-player card */
+.player {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+.player .sidebar-photo-wrap { margin-bottom: 0.75rem; }
+.player-body p { margin: 0; }
+.player-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    color: var(--primary-color);
+}
+.player-artist { font-size: 0.8rem; color: var(--secondary-color); margin-top: 0.15rem !important; }
+.player-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+.player-time { font-size: 0.65rem; color: var(--secondary-color); font-variant-numeric: tabular-nums; min-width: 2.2em; }
+.player-time:last-child { text-align: right; }
+.player-bar { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.player-fill { height: 100%; width: 34%; background: var(--primary-color); border-radius: 2px; transition: width 1s linear; }
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 0.5rem;
+}
+.player-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+.player-btn:hover { color: var(--primary-color); }
+.player-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.player-play {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #0b0b0c;
+    transition: transform 0.1s ease;
+}
+.player-play:hover { color: #0b0b0c; transform: scale(1.06); }
+.player-play svg { width: 16px; height: 16px; }
+.player .icon-pause,
+.player.is-playing .icon-play { display: none; }
+.player.is-playing .icon-pause { display: block; }
+.player.is-playing .sidebar-photo { filter: grayscale(0); }
+
+/* Phones: the player becomes a compact row, like a mini player. */
+@media only screen and (max-width: 850px) {
+    .player { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem; }
+    .player .sidebar-photo-wrap { flex: 0 0 84px; margin: 0; }
+    .player .sidebar-photo { aspect-ratio: 1 / 1; border-radius: 8px; }
+    .player .photo-credit { display: none; }
+    .player-body { flex: 1; min-width: 0; }
+    .player-title { font-size: 0.8rem; }
+    .player-progress { margin-top: 0.4rem; }
+    .player-controls { justify-content: flex-start; gap: 0.9rem; margin-top: 0.3rem; }
+}
+
+/* Vertical timeline: centered line, entries alternate left and right */
+.timeline {
+    list-style: none;
+    margin: 1.5rem 0 3rem;
+    padding: 0;
+    position: relative;
+}
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.25);
+}
+.timeline-item {
+    position: relative;
+    width: 50%;
+    margin: 0 0 1.75rem;
+    padding: 0 2rem 0 0;
+    box-sizing: border-box;
+    text-align: right;
+}
+.timeline-item:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 0 2rem;
+    text-align: left;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::after { content: none !important; }
+.timeline-item::before {
+    content: "" !important;
+    position: absolute;
+    right: -5px;
+    top: 0.3rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--background-color);
+    border: 1px solid var(--primary-color);
+    box-sizing: border-box;
+}
+.timeline-item:nth-child(even)::before { right: auto; left: -6px; }
+.timeline-item:first-child::before { background: var(--primary-color); }
+.timeline-item > span { display: block; }
+.timeline-date { font-size: 0.8rem; color: var(--secondary-color); font-variant-numeric: tabular-nums; }
+.timeline-title { font-weight: 700; color: var(--primary-color); margin-top: 0.1rem; }
+.timeline-org { font-size: 0.9rem; color: var(--font-color); }
+.timeline-note { font-size: 0.85rem; color: var(--secondary-color); }
+
+/* Phones: one column, line on the left. */
+@media only screen and (max-width: 600px) {
+    .timeline::before { left: 5px; }
+    .timeline-item,
+    .timeline-item:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 0 1.5rem; text-align: left; }
+    .timeline-item::before,
+    .timeline-item:nth-child(even)::before { left: 0; right: auto; }
+}
+
+/* Phones: two project cards and photos per row, smaller card text. */
+@media only screen and (max-width: 600px) {
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+    .project-thumb { margin-bottom: 0.6rem; }
+    .project-card h2 { font-size: 0.9rem; }
+    .project-card p { font-size: 0.8rem; line-height: 1.45; }
+    .image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .image-grid img { aspect-ratio: 1 / 1; }
+}
+
+/* Phones: the theme hides post dates; show them above the title instead. */
+@media only screen and (max-width: 850px) {
+    .posts-list .date { display: block; position: static; width: auto; font-weight: 400; font-size: 0.8rem; }
+}

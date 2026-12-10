@@ -10,8 +10,6 @@ items = [
   { name = "STM32", icon = "stmicroelectronics.svg" },
   { name = "Arduino", icon = "arduino.svg" },
   { name = "ESP32", icon = "espressif.svg" },
-  { name = "Verilog" },
-  { name = "ANSYS", icon = "ansys.svg" },
 ]
 
 [[groups]]
@@ -20,8 +18,10 @@ items = [
   { name = "Python", icon = "python.svg" },
   { name = "C", icon = "c.svg" },
   { name = "C++", icon = "cplusplus.svg" },
+  { name = "Verilog" },
   { name = "Java", icon = "openjdk.svg" },
-  { name = "MATLAB / Simulink" },
+  { name = "MATLAB / Simulink", icon = "matlab.png" },
+  { name = "ANSYS", icon = "ansys.svg" },
   { name = "Linux", icon = "linux.svg" },
 ]
 

@@ -3,7 +3,7 @@ date = "2026-10-12"
 title = "About"
 +++
 
-Hi! I'm John, a third year ECE student @ Duke University hailing from Toronto, focused on gate drive and magnetics for DC-DC converters, and on control of magnetically levitated systems. I am the current acting club president at DukeBlueloop, where we are developing a concept Hyperloop system controller capable of levitating an open-loop unstable pod.
+Third year ECE student @ Duke University hailing from Toronto, with demonstrated experience in analog power and circuit design. I am the current acting club president at DukeBlueloop, where we are developing a concept Hyperloop system controller capable of levitating an open-loop unstable pod.
 
 <!--more-->
 

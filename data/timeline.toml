@@ -1,0 +1,37 @@
+# Timeline on the home page, newest first. Taken from static/resume.pdf.
+
+[[items]]
+date = "Aug 2026 – Present"
+title = "President"
+org = "Duke Hyperloop"
+
+[[items]]
+date = "Aug 2026 – Present"
+title = "Research Assistant"
+org = "Kotwal Lab, Duke University"
+note = "Particle accelerator research."
+
+[[items]]
+date = "May 2026 – Jul 2026"
+title = "AI Engineer Intern"
+org = "Fast Approach Inc., Toronto"
+
+[[items]]
+date = "Aug 2025 – May 2026"
+title = "Electrical Lead"
+org = "Duke Hyperloop"
+
+[[items]]
+date = "Sep 2025 – Dec 2025"
+title = "Teaching Assistant"
+org = "Duke University"
+
+[[items]]
+date = "Sep 2024 – May 2028"
+title = "B.S.E. Electrical & Computer Engineering"
+org = "Duke University"
+
+[[items]]
+date = "Apr 2022 – Jul 2022"
+title = "Team Canada, Bronze Medal"
+org = "International Young Physicists' Tournament, Romania"
