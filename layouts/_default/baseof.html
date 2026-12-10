@@ -39,6 +39,10 @@
           <p class="photo-credit">Image: {{ with $.Site.Params.photoCreditURL }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Site.Params.photoCredit }}</a>{{ else }}{{ . }}{{ end }}</p>
         {{ end }}
       </div>
+      <blockquote class="sidebar-quote">
+        <p>“Man is nothing else but what he makes of himself.”</p>
+        <cite>Jean-Paul Sartre</cite>
+      </blockquote>
       <a class="sidebar-title" href="{{ "/" | relURL }}">johnhu.ca</a>
       <ul>
         {{ $current := .RelPermalink }}

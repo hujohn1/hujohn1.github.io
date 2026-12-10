@@ -266,21 +266,22 @@ iframe { background: #fff; }
 /* Name and tagline in the accent color, like a terminal glow. */
 .home-name { color: var(--primary-color); }
 .home-tagline { color: #e6e6e6; font-family: var(--display-font); font-weight: 600; font-size: 1.2rem; }
-.home-tagline:has(+ .home-quote) { margin-bottom: 1rem; }
-.home-quote {
-    margin: 0 0 2.5rem;
-    padding: 0 0 0 1rem;
+/* Quote under the sidebar picture. */
+.sidebar-quote {
+    margin: 0 0 1.5rem;
+    padding: 0 0 0 0.75rem;
     border-left: 2px solid var(--line-color);
     border-top: 0;
     border-bottom: 0;
     color: var(--secondary-color);
+    font-size: 0.85rem;
     font-style: italic;
+    line-height: 1.45;
 }
-.home-quote::before, .home-quote::after { content: none; }
-.home-quote p { margin: 0 0 0.25rem; }
-.home-quote cite { font-size: 0.85rem; font-style: normal; color: var(--tertiary-color); }
-.home-quote cite::before { content: "— "; }
-.home-quote cite em { font-size: inherit; color: inherit; }
+.sidebar-quote::before, .sidebar-quote::after { content: none; }
+.sidebar-quote p { margin: 0 0 0.3rem; }
+.sidebar-quote cite { font-size: 0.75rem; font-style: normal; color: var(--tertiary-color); }
+.sidebar-quote cite::before { content: "— "; }
 .posts-list h1 a { color: var(--heading-color); text-decoration: none; }
 .posts-list h1 a:hover { color: var(--primary-color); }
 .posts-list .date { color: var(--primary-color); opacity: 0.75; }

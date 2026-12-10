@@ -4,7 +4,7 @@
 name = "Hardware & EDA"
 items = [
   { name = "KiCad", icon = "kicad.svg" },
-  { name = "Altium" },
+  { name = "Altium", icon = "altium.png" },
   { name = "LTspice", icon = "ltspice.svg" },
   { name = "Fusion 360", icon = "fusion.svg" },
   { name = "STM32", icon = "stmicroelectronics.svg" },
