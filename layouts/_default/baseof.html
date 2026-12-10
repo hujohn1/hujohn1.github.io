@@ -30,56 +30,19 @@
 <body{{ with $bg }}{{ $b := .Resize "2000x webp q75" }} style="--bg-image: url('{{ $b.RelPermalink }}')"{{ end }}>
   <div class="site">
     <aside class="sidebar">
-      <div class="player">
-        <div class="sidebar-photo-wrap">
-          {{ with resources.Get "images/sidebar-alt.jpg" }}
-            {{ $img := .Fill "360x360 Center webp q90" }}
-            <a href="{{ "/" | relURL }}"><img class="sidebar-photo" src="{{ $img.RelPermalink }}" alt=""{{ with $.Site.Params.photoCredit }} title="Image: {{ . }}"{{ end }}></a>
-          {{ end }}
-          {{ with .Site.Params.photoCredit }}
-            <p class="photo-credit">Image: {{ with $.Site.Params.photoCreditURL }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Site.Params.photoCredit }}</a>{{ else }}{{ . }}{{ end }}</p>
-          {{ end }}
-        </div>
-        <div class="player-body">
-          <p class="player-title">“Man is nothing else but what he makes of himself.”</p>
-          <p class="player-artist">Jean-Paul Sartre</p>
-          <div class="player-progress">
-            <span class="player-time" data-elapsed>1:04</span>
-            <div class="player-bar"><div class="player-fill"></div></div>
-            <span class="player-time" data-remaining>-2:03</span>
-          </div>
-          <div class="player-controls">
-            <button type="button" class="player-btn" aria-label="Previous" data-skip="-1">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM6 8l8-6v12z"/></svg>
-            </button>
-            <button type="button" class="player-btn player-play" aria-label="Play" aria-pressed="false">
-              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg>
-            </button>
-            <button type="button" class="player-btn" aria-label="Next" data-skip="1">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM10 8L2 2v12z"/></svg>
-            </button>
-          </div>
-        </div>
+      <div class="sidebar-photo-wrap">
+        {{ with resources.Get "images/sidebar-alt.jpg" }}
+          {{ $img := .Fill "360x360 Center webp q90" }}
+          <a href="{{ "/" | relURL }}"><img class="sidebar-photo" src="{{ $img.RelPermalink }}" alt=""{{ with $.Site.Params.photoCredit }} title="Image: {{ . }}"{{ end }}></a>
+        {{ end }}
+        {{ with .Site.Params.photoCredit }}
+          <p class="photo-credit">Image: {{ with $.Site.Params.photoCreditURL }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Site.Params.photoCredit }}</a>{{ else }}{{ . }}{{ end }}</p>
+        {{ end }}
       </div>
-      <script>
-        (function () {
-          var p = document.querySelector('.player'); if (!p) return;
-          var total = 187, t = 64, timer = null;
-          var fill = p.querySelector('.player-fill'), el = p.querySelector('[data-elapsed]'), rem = p.querySelector('[data-remaining]'), btn = p.querySelector('.player-play');
-          function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2); }
-          function draw() { fill.style.width = (t / total * 100) + '%'; el.textContent = fmt(t); rem.textContent = '-' + fmt(total - t); }
-          function tick() { t = (t + 1) % total; draw(); }
-          btn.addEventListener('click', function () {
-            var on = !p.classList.contains('is-playing');
-            p.classList.toggle('is-playing', on);
-            btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Pause' : 'Play');
-            clearInterval(timer); if (on) timer = setInterval(tick, 1000);
-          });
-          p.querySelectorAll('[data-skip]').forEach(function (b) { b.addEventListener('click', function () { t = 0; draw(); }); });
-          draw();
-        })();
-      </script>
+      <blockquote class="sidebar-quote">
+        <p>“Man is nothing else but what he makes of himself.”</p>
+        <cite>Jean-Paul Sartre</cite>
+      </blockquote>
       <a class="sidebar-title" href="{{ "/" | relURL }}">johnhu.ca</a>
       <ul>
         {{ $current := .RelPermalink }}
