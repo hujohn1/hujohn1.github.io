@@ -49,7 +49,3 @@ void loop(){
 ```
 
 The setup function holds zero throttle for two seconds so the ESC can arm. The loop then alternates between 15% throttle and stopped, two seconds each.
-
-## Next
-
-I'm learning the [STM32](/projects/stm32-bare-metal/) at the register level alongside this, starting with clocks and GPIO, then reading a throttle input with the ADC.
