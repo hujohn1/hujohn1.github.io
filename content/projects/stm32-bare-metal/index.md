@@ -10,7 +10,7 @@ summary = "Register-level C on the STM32F767 and STM32L412: GPIO, PLL and clocks
   <figcaption>Clock path on the STM32L412: 16 MHz internal oscillator to an 80 MHz system clock</figcaption>
 </figure>
 
-These are my exercises for learning the STM32 by writing to the registers directly from the reference manual, instead of calling the HAL. CubeMX generates the project and the CMake files, and I write main.c myself.
+These are my exercises for learning the STM32 by writing to the registers directly from the reference manual, instead of calling the HAL. CubeMX generates the project and the CMake files, and I write main.c myself. The code is on [GitHub](https://github.com/hujohn1/stm32-tutorials).
 
 ## GPIO on the STM32F767
 
