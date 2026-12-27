@@ -1,0 +1,4 @@
+{{- $d := .Description -}}
+{{- if and (not $d) .IsPage }}{{ $d = .Summary | plainify | htmlUnescape | truncate 155 }}{{ end -}}
+{{- if not $d }}{{ $d = .Site.Params.description }}{{ end -}}
+{{- return (trim $d "\n ") -}}

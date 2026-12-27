@@ -6,10 +6,16 @@ title = "President"
 org = "Duke Hyperloop"
 
 [[items]]
-date = "Aug 2026 – Present"
+date = "Aug 2026 – Nov 2026"
 title = "Research Assistant"
 org = "Kotwal Lab, Duke University"
 note = "Particle accelerator research."
+
+[[items]]
+date = "Jul 2026"
+title = "European Hyperloop Week"
+org = "Duke Hyperloop"
+note = "Co-wrote the team's socioeconomic paper."
 
 [[items]]
 date = "May 2026 – Jul 2026"

@@ -1,14 +1,18 @@
 +++
 title = "MagLev PID Controller"
-weight = 4
 image = "block-diagram.png"
 summary = "PID control of a levitated ball in LabVIEW, 4 ms loop, ±10 V output."
+date = "2026-12-01"
+weight = 4
+description = "PID control of a magnetically levitated ball in LabVIEW, with a 4 ms loop, a ±10 V output and hand-tuned gains."
+period = "Fall 2026"
+role = "Team of three, ME 344 final project"
+status = "Complete"
+tools = ["LabVIEW", "DAQmx", "PCI-6221 DAQ"]
+links = [{ name = "GitHub", url = "https://github.com/hujohn1/maglev-pid-controller" }]
 +++
 
-<figure style="text-align: center;">
-  <img src="block-diagram.png" alt="LabVIEW block diagram of the maglev control loop" style="width: 700px; height: auto;">
-  <figcaption>Block diagram: read the sensor, run the PID, drive the coil</figcaption>
-</figure>
+{{< fig src="block-diagram.png" alt="LabVIEW block diagram of the maglev control loop" width="700" >}}Block diagram: read the sensor, run the PID, drive the coil{{< /fig >}}
 
 This was my final project for ME 344 (Control Systems) at Duke in Fall 2026, done with Suhayb Ali and Mac Brooks. We used an electromagnet and a PID controller to float a ball in the air.
 
@@ -32,10 +36,7 @@ To convert position to sensor voltage, we held an index card at four known dista
 
 Each pass reads the ball position, compares it to the setpoint, and writes a correction to the coil, clamped to ±10 V. The loop repeats about every 4 ms. When the VI stops, it writes 0 V so the coil isn't left on.
 
-<figure style="text-align: center;">
-  <img src="front-panel.png" alt="LabVIEW front panel with setpoint and PID gain controls" style="width: 700px; height: auto;">
-  <figcaption>Front panel, with the setpoint on the left and the gains in the middle</figcaption>
-</figure>
+{{< fig src="front-panel.png" alt="LabVIEW front panel with setpoint and PID gain controls" width="700" >}}Front panel, with the setpoint on the left and the gains in the middle{{< /fig >}}
 
 ## Tuning
 
@@ -44,6 +45,16 @@ We tuned by hand, one term at a time:
 * **Proportional:** stepped by 0.3 to find the range that kept the ball up, then took the middle, -3.4.
 * **Integral:** added a small amount to reduce the steady-state error while staying inside ±10 V.
 * **Derivative:** added last to damp the oscillation.
+
+The gains as set on the front panel above:
+
+| Parameter | Value |
+|---|---|
+| Proportional gain, Kc | -3.4 |
+| Integral time, Ti | 0.02 min |
+| Derivative time, Td | 0.0006 min |
+| Loop time | 4 ms |
+| Output limit | ±10 V |
 
 ## Results
 

@@ -6,7 +6,6 @@ items = [
   { name = "KiCad", icon = "kicad.svg" },
   { name = "Altium", icon = "altium.png" },
   { name = "LTspice", icon = "ltspice.svg" },
-  { name = "Fusion 360", icon = "fusion.svg" },
   { name = "STM32", icon = "stmicroelectronics.svg" },
   { name = "Arduino", icon = "arduino.svg" },
   { name = "ESP32", icon = "espressif.svg" },
@@ -20,8 +19,15 @@ items = [
   { name = "C++", icon = "cplusplus.svg" },
   { name = "Verilog" },
   { name = "Java", icon = "openjdk.svg" },
-  { name = "MATLAB / Simulink", icon = "matlab.png" },
-  { name = "ANSYS", icon = "ansys.svg" },
   { name = "Linux", icon = "linux.svg" },
 ]
 
+[[groups]]
+name = "CAD & Simulation"
+items = [
+  { name = "Fusion 360", icon = "fusion.svg" },
+  { name = "Onshape" },
+  { name = "MATLAB / Simulink", icon = "matlab.png" },
+  { name = "LabVIEW" },
+  { name = "ANSYS", icon = "ansys.svg" },
+]

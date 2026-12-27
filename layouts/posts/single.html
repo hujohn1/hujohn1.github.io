@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p class="post-dates">{{ .Date | time.Format ":date_medium" }} · Updated {{ .Lastmod | time.Format ":date_medium" }}</p>
+{{ .Content }}
+{{ end }}

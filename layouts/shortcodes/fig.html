@@ -1,0 +1,16 @@
+{{/* Figure from the page bundle, served as responsive WebP.
+     {{< fig src="photo.jpg" alt="What it shows" width="700" >}}Caption, Markdown allowed{{< /fig >}} */}}
+{{- $src := .Get "src" -}}
+{{- $width := int (.Get "width" | default 700) -}}
+{{- $img := .Page.Resources.GetMatch $src -}}
+{{- if not $img }}{{ errorf "fig: %q not found in %s" $src .Page.File.Path }}{{ end -}}
+{{- $set := slice -}}
+{{- range slice 480 800 1200 -}}
+  {{- if lt . $img.Width -}}{{- $r := $img.Resize (printf "%dx webp q85" .) -}}{{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}{{- end -}}
+{{- end -}}
+{{- $full := $img.Resize (printf "%dx webp q85" (math.Min $img.Width 1600 | int)) -}}
+{{- $set = $set | append (printf "%s %dw" $full.RelPermalink $full.Width) -}}
+<figure style="text-align: center;">
+  <img src="{{ $full.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(max-width: {{ $width }}px) 100vw, {{ $width }}px" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .Get "alt" }}" loading="lazy" style="width: {{ $width }}px; height: auto;">
+  {{ with .Inner }}<figcaption>{{ trim . "\n " | $.Page.RenderString }}</figcaption>{{ end }}
+</figure>

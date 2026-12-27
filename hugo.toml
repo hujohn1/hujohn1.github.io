@@ -2,12 +2,16 @@ baseURL = 'https://johnhu.ca/'
 locale = 'en-us'
 title = 'John Hu'
 theme = 'hugo-theme-console'
+enableRobotsTXT = true
+enableGitInfo = true
+disableKinds = ["taxonomy", "term"]
 
 [[module.imports]]
   path = "github.com/mrmierzejewski/hugo-theme-console"
 
 [params]
-  description = "Electrical Engineering Student, Designer, Humanist"
+  homeTitle = "John Hu — Electrical Engineering, Duke University"
+  description = "John Hu is an ECE student at Duke University (class of 2028) working on power electronics, motor control and PCB design."
   animateStyle = "animate-fade-up"
   titleCutting = true
 
@@ -47,7 +51,7 @@ theme = 'hugo-theme-console'
 
 [[params.sociallinks]]
   name = "YouTube"
-  url = "https://www.youtube.com/@hujohn1"
+  url = "https://www.youtube.com/@xdlulz2"
 
 [[params.sociallinks]]
   name = "X"

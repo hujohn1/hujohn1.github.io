@@ -1,0 +1,19 @@
+{{/* Click-to-load YouTube: nothing is requested from YouTube until the button is pressed.
+     {{< video id="..." title="..." poster="photo.jpg" >}} */}}
+{{- $p := (.Page.Resources.GetMatch (.Get "poster")).Fill "1200x675 webp q85" -}}
+<div class="video-lite">
+  <button type="button" data-video="{{ .Get "id" }}" data-title="{{ .Get "title" }}" aria-label="Play video: {{ .Get "title" }}">
+    <img src="{{ $p.RelPermalink }}" width="1200" height="675" alt="">
+    <span aria-hidden="true">&#9654; Play video</span>
+  </button>
+</div>
+<script>
+document.currentScript.previousElementSibling.querySelector("button").addEventListener("click", function () {
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + this.dataset.video + "?autoplay=1";
+  f.title = this.dataset.title;
+  f.allow = "autoplay; encrypted-media; picture-in-picture";
+  f.allowFullscreen = true;
+  this.replaceWith(f);
+});
+</script>

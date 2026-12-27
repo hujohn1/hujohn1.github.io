@@ -1,8 +1,14 @@
 +++
 title = "Miniature Cycloidal Drive"
-weight = 2
-image = "cycloidaldrivecad.png"
 summary = "19:1 cycloidal gearbox, 3D printed in PLA."
+date = "2026-01-01"
+weight = 5
+image = "cyclo-layout.png"
+description = "Miniature 19:1 cycloidal gearbox designed in Fusion 360 and 3D printed in PLA, with how the eccentric, lobes and ring pins set the ratio."
+period = "January – March 2026"
+role = "Solo project"
+status = "Printed; torque and backlash testing in progress"
+tools = ["Fusion 360", "3D printing (PLA)"]
 +++
 
 I came across a video about cycloidal drives and couldn't stop thinking about the mechanism. A disk that wobbles instead of spins, and somehow you get a huge reduction out of it in one stage? I could follow the explanation but I didn't have any real intuition for *why* it works, so what better way to get it than to design and print one myself.
@@ -11,10 +17,7 @@ I came across a video about cycloidal drives and couldn't stop thinking about th
 
 The part that took me the longest to get was **eccentricity**. The cycloidal disk isn't mounted on the input shaft's center. It sits on an eccentric bearing, offset by a small distance *e*, so as the input spins the disk doesn't rotate so much as wobble around inside a ring of pins.
 
-<figure style="text-align: center;">
-  <img src="cyclo-layout.png" alt="Cycloidal disk, ring pins and output pins" style="width: 360px; height: auto;">
-  <figcaption>Gray: cycloidal disk. Yellow: ring pins. Green: output pins.</figcaption>
-</figure>
+{{< fig src="cyclo-layout.png" alt="Cycloidal disk, ring pins and output pins" width="360" >}}Gray: cycloidal disk. Yellow: ring pins. Green: output pins.{{< /fig >}}
 
 The trick is that the disk has one fewer lobe than there are ring pins. For a 19:1 ratio that's 19 lobes against 20 pins. Every full turn of the input, the disk rolls around the ring and ends up exactly one lobe behind where it started, so it turns backwards by 1/19 of a revolution.
 
@@ -26,24 +29,25 @@ Getting that motion out is the other clever bit. The output disk has pins that p
 
 Drawing a trochoidal curve by hand in Fusion 360 was not happening, so I used woodenCaliper's open-source [CycloidalDrive](https://github.com/woodenCaliper/CycloidalDrive) Fusion 360 script to generate the profile. You give it the ratio, the eccentric amount, and the ring pin diameter and pitch diameter, and it plots the curve as a spline.
 
-<figure style="text-align: center;">
-  <img src="script-params.png" alt="Script parameters: ratio, eccentric amount, ring pin diameter, pitch diameter" style="width: 300px; height: auto;">
-  <figcaption>The five parameters that define the disk</figcaption>
-</figure>
+{{< fig src="script-params.png" alt="Script parameters: ratio, eccentric amount, ring pin diameter, pitch diameter" width="300" >}}The five parameters that define the disk{{< /fig >}}
 
 It can also draw the center bearing hole and the output pin holes, which is where the 2*e* rule comes in.
 
-<figure style="text-align: center;">
-  <img src="script-output-disk.png" alt="Script options for the center hole and output disk pins" style="width: 300px; height: auto;">
-  <figcaption>Center hole and output disk options</figcaption>
-</figure>
+{{< fig src="script-output-disk.png" alt="Script options for the center hole and output disk pins" width="300" >}}Center hole and output disk options{{< /fig >}}
 
 From there I built the housing, input shaft and output disk around it.
 
-<figure style="text-align: center;">
-  <img src="cycloidaldrivecad.png" alt="Cycloidal drive drawing" style="width: 700px; height: auto;">
-  <figcaption>Fusion 360 drawing</figcaption>
-</figure>
+{{< fig src="cycloidaldrivecad.png" alt="Fusion 360 drawing of the cycloidal drive: front, side and isometric views with dimensions" width="700" >}}Fusion 360 drawing{{< /fig >}}
+
+## Dimensions
+
+| Parameter | Value |
+|---|---|
+| Reduction ratio | 19:1 |
+| Disk lobes | 19 |
+| Ring pins | 20 |
+| Body diameter | 41 mm |
+| Body thickness | 9 mm |
 
 ## Hardware
 

@@ -5,4 +5,4 @@ title = "SCARA CAD"
 type = "gallery"
 +++
 
-Fusion 360 model of the SCARA arm (v0).
+Onshape model of the SCARA arm (v0).

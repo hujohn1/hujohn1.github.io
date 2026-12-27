@@ -1,14 +1,17 @@
 +++
 title = "SCARA Robot Arm"
-weight = 1
 image = "scaraarmv0.jpeg"
 summary = "Belt-driven SCARA arm, NEMA 17 steppers, lead-screw Z axis."
+date = "2026-06-25"
+weight = 1
+description = "Small belt-driven SCARA arm: PLA structure, thrust-bearing joints, NEMA 17 steppers, a lead-screw Z axis and non-blocking Arduino firmware."
+period = "June 2026 – present"
+role = "Solo project"
+status = "In progress: V0 built, homing and kinematics next"
+tools = ["Onshape", "3D printing (PLA)", "Arduino", "C++"]
 +++
 
-<figure style="text-align: center;">
-  <img src="scaracadv0.png" alt="SCARA arm CAD assembly" style="width: 700px; height: auto;">
-  <figcaption>V0 assembly</figcaption>
-</figure>
+{{< fig src="scaracadv0.png" alt="SCARA arm CAD assembly" width="700" >}}V0 assembly{{< /fig >}}
 
 A SCARA (Selective Compliance Assembly Robot Arm) has two revolute joints in the horizontal plane and a prismatic Z axis, which makes it rigid vertically and compliant laterally. That combination is why it's the standard for pick-and-place. I set out to build a small-scale version to work through the full stack: mechanical design, drivetrain, electronics and firmware.
 
@@ -16,17 +19,11 @@ A SCARA (Selective Compliance Assembly Robot Arm) has two revolute joints in the
 
 I started from hand sketches to settle the overall architecture: a vertical column carrying the Z axis, the arm cantilevered off a carriage, a belt drive up to the joint, and the power supply housed in the base. The second sheet works through the joint stack-up and the hardware list.
 
-<figure style="text-align: center;">
-  <img src="scarapaper.jpg" alt="Hand sketches of the arm and joint stack" style="width: 450px; height: auto;">
-  <figcaption>Initial sketches, with the thrust bearings (TB) called out in the joint stack</figcaption>
-</figure>
+{{< fig src="scarapaper.jpg" alt="Hand sketches of the arm and joint stack" width="450" >}}Initial sketches, with the thrust bearings (TB) called out in the joint stack{{< /fig >}}
 
 ## Joint design
 
-<figure style="text-align: center;">
-  <img src="scarasectionview.png" alt="Section view through the column, carriage and joint" style="width: 700px; height: auto;">
-  <figcaption>Section view: lead screw on the left, belt-driven joint on the right</figcaption>
-</figure>
+{{< fig src="scarasectionview.png" alt="Section view through the column, carriage and joint" width="700" >}}Section view: lead screw on the left, belt-driven joint on the right{{< /fig >}}
 
 Because the arm is cantilevered, the joint carries an overturning moment in addition to rotation. A bore in PLA would wear and allow the link to droop, and a radial bearing on its own is poorly suited to that loading. Each joint instead uses a pair of 4 × 10 mm thrust ball bearings, one on each face of the link, clamped on a stainless steel shoulder screw that acts as the axle. The preload between the two bearings takes out vertical play while letting the link rotate freely.
 
@@ -67,10 +64,7 @@ The limit switches are wired normally closed (COM to ground, NC to an input with
 
 ## Build
 
-<figure style="text-align: center;">
-  <img src="scaraarmv0.jpeg" alt="Printed SCARA arm on the bench" style="width: 700px; height: auto;">
-  <figcaption>V0 on the bench</figcaption>
-</figure>
+{{< fig src="scaraarmv0.jpeg" alt="Printed SCARA arm on the bench" width="700" >}}V0 on the bench{{< /fig >}}
 
 All structural parts are printed in PLA. It took a few iterations on hole tolerances before the bearings and fasteners seated correctly.
 

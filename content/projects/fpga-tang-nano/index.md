@@ -1,16 +1,19 @@
 +++
 title = "FPGA Experiments"
-weight = 3
 image = "tang-nano-20k-pinout.png"
 summary = "Verilog on the Tang Nano 20K (Gowin GW2AR-18)."
+date = "2026-03-03"
+weight = 7
+description = "First steps in Verilog on a Sipeed Tang Nano 20K: LUTs, clocked logic, pin constraints and a one-second LED blink."
+period = "March 2026"
+role = "Solo project"
+status = "Learning project"
+tools = ["Verilog", "Gowin IDE", "Tang Nano 20K"]
 +++
 
 Most of my digital work up to this point had been on microcontrollers, so I wanted to get some exposure to the other half of digital design: describing hardware instead of writing firmware for it. I picked up a Sipeed Tang Nano 20K, which is built around a Gowin GW2AR-18 with a 27 MHz onboard crystal, mostly because it was cheap and well documented.
 
-<figure style="text-align: center;">
-  <img src="tang-nano-20k-pinout.png" alt="Tang Nano 20K pinout diagram" style="width: 700px; height: auto;">
-  <figcaption>Tang Nano 20K pinout. Diagram by <a href="https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html" target="_blank" rel="noopener">Sipeed</a>.</figcaption>
-</figure>
+{{< fig src="tang-nano-20k-pinout.png" alt="Tang Nano 20K pinout diagram" width="700" >}}Tang Nano 20K pinout. Diagram by [Sipeed](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html).{{< /fig >}}
 
 ## LUTs and logic fabric
 
@@ -29,12 +32,11 @@ The main adjustment was that Verilog describes hardware that all exists concurre
 
 ## Hello world: blinking an LED
 
-<figure style="text-align: center;">
-  <img src="gowin-editor.png" alt="Gowin IDE with a new Verilog file open" style="width: 700px; height: auto;">
-  <figcaption>Gowin IDE with the Verilog source open. Screenshot by <a href="https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html" target="_blank" rel="noopener">Sipeed</a>.</figcaption>
-</figure>
+{{< fig src="gowin-editor.png" alt="Gowin IDE with a new Verilog file open" width="700" >}}Gowin IDE with the Verilog source open. Screenshot by [Sipeed](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html).{{< /fig >}}
 
-My first project in the Gowin IDE was the classic LED blink. A counter runs off the 27 MHz clock, so counting to 26,999,999 takes one second. When it rolls over it raises a flag for one cycle, and a second block flips a register on that flag.
+My first project in the Gowin IDE was the classic LED blink. A counter runs off the 27 MHz clock, so counting to 26,999,999 takes one second. When it rolls over it raises a flag for one cycle, and a second block flips a register on that flag. That register drives the LED pin.
+
+Two details are easy to miss here. The counter has to be 25 bits wide, because 24 bits only reach 16,777,215 and the comparison would never be met. The output port also needs its own `assign`, or the logic runs without ever reaching the pin.
 
 ```verilog
 module led_blink(
@@ -44,16 +46,16 @@ module led_blink(
 //count 1 second
 parameter count_value = 26_999_999;
 
-reg[23:0] cnt = 0;
+reg[24:0] cnt = 0;
 reg cnt_flag;
 
 always @(posedge i_clock) begin
-    if(cnt <= count_value) begin
+    if(cnt < count_value) begin
         cnt <= cnt + 1'b1;
         cnt_flag <= 1'b0;
     end
     else begin
-        cnt <= 23'b0;
+        cnt <= 25'd0;
         cnt_flag <= 1'b1;
     end
 end
@@ -67,13 +69,12 @@ always @(posedge i_clock) begin
         IO_voltage_reg <= IO_voltage_reg;
 end
 
+assign o_led = IO_voltage_reg;
+
 endmodule
 ```
 
-<figure style="text-align: center;">
-  <img src="gowin-floorplanner.png" alt="Gowin FloorPlanner I/O constraints" style="width: 700px; height: auto;">
-  <figcaption>FloorPlanner, where the ports are assigned to physical pins. Screenshot by <a href="https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html" target="_blank" rel="noopener">Sipeed</a>.</figcaption>
-</figure>
+{{< fig src="gowin-floorplanner.png" alt="Gowin FloorPlanner I/O constraints" width="700" >}}FloorPlanner, where the ports are assigned to physical pins. Screenshot by [Sipeed](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html).{{< /fig >}}
 
 The Verilog only describes logic. A separate constraints file tells the tools which physical pins the ports land on: the 27 MHz crystal comes in on pin 4, and LED0 is on pin 15.
 
@@ -86,10 +87,7 @@ IO_PORT "i_clock" IO_TYPE=LVCMOS18 PULL_MODE=UP BANK_VCCIO=1.8;
 
 From there it's synthesize, place and route, and flash the bitstream over USB. Reading the synthesis report is where the theory tied together: it tells you exactly how many LUTs and registers your few lines of Verilog turned into.
 
-<figure style="text-align: center;">
-  <img src="gowin-place-route.png" alt="Gowin place and route output" style="width: 700px; height: auto;">
-  <figcaption>Running place and route. Screenshot by <a href="https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html" target="_blank" rel="noopener">Sipeed</a>.</figcaption>
-</figure>
+{{< fig src="gowin-place-route.png" alt="Gowin place and route output" width="700" >}}Running place and route. Screenshot by [Sipeed](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/example/led.html).{{< /fig >}}
 
 ## Next
 

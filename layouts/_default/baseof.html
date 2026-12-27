@@ -3,10 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
-    {{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
+    <title>{{ if .IsHome }}{{ .Site.Params.homeTitle }}{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ partial "description.html" . }}">
+    <link rel="canonical" href="{{ .Permalink }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="all,follow">
+    <meta name="robots" content="{{ if .Params.noindex }}noindex,follow{{ else }}all,follow{{ end }}">
     <meta name="color-scheme" content="dark">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +34,7 @@
       <div class="sidebar-photo-wrap">
         {{ with resources.Get "images/sidebar-alt.jpg" }}
           {{ $img := .Fill "360x360 Center webp q90" }}
-          <a href="{{ "/" | relURL }}"><img class="sidebar-photo" src="{{ $img.RelPermalink }}" alt=""{{ with $.Site.Params.photoCredit }} title="Image: {{ . }}"{{ end }}></a>
+          <a href="{{ "/" | relURL }}" aria-label="John Hu, home page"><img class="sidebar-photo" src="{{ $img.RelPermalink }}" alt=""{{ with $.Site.Params.photoCredit }} title="Image: {{ . }}"{{ end }}></a>
         {{ end }}
         {{ with .Site.Params.photoCredit }}
           <p class="photo-credit">Image: {{ with $.Site.Params.photoCreditURL }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Site.Params.photoCredit }}</a>{{ else }}{{ . }}{{ end }}</p>

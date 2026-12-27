@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<dl class="project-meta">
+  {{ with .Params.period }}<div><dt>Date</dt><dd>{{ . }}</dd></div>{{ end }}
+  {{ with .Params.role }}<div><dt>Role</dt><dd>{{ . }}</dd></div>{{ end }}
+  {{ with .Params.status }}<div><dt>Status</dt><dd>{{ . }}</dd></div>{{ end }}
+  {{ with .Params.tools }}<div><dt>Tools</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+  {{ with .Params.links }}<div><dt>Links</dt><dd>{{ range $i, $l := . }}{{ if $i }}, {{ end }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}</dd></div>{{ end }}
+  <div><dt>Updated</dt><dd>{{ .Lastmod | time.Format ":date_medium" }}</dd></div>
+</dl>
+{{ .Content }}
+{{ end }}
