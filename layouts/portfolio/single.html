@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p class="muted"><a href="{{ "portfolio.pdf" | relURL }}">Download PDF</a></p>
+<iframe class="resume-frame" src="{{ "portfolio.pdf" | relURL }}" title="Portfolio"></iframe>
+{{ end }}

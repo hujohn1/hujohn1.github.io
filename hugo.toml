@@ -32,6 +32,10 @@ disableKinds = ["taxonomy", "term"]
   url = "/photos/"
 
 [[params.navlinks]]
+  name = "Portfolio"
+  url = "/portfolio/"
+
+[[params.navlinks]]
   name = "Resume"
   url = "/resume/"
 
