@@ -1,6 +1,8 @@
 +++
 title = "SCARA Robot Arm"
 image = "scaraarmv0.jpeg"
+cover = "scara-real.jpg"
+cad = "scara-cad-home.png"
 summary = "Belt-driven SCARA arm, NEMA 17 steppers, lead-screw Z axis."
 date = "2026-06-25"
 weight = 5

@@ -1,15 +1,36 @@
 {{/* Projects, one per row: title over a large picture. Pass a list of project pages. */}}
 <div class="reel">
 {{ range . }}
+  {{ $page := . }}
   <a class="reel-item" href="{{ .RelPermalink }}">
     <h2>{{ .Title }}</h2>
     {{ with .Resources.GetMatch (.Params.cover | default .Params.image) }}
-      {{/* Photos (JPEG) are cropped to 16:9; diagrams and screenshots (PNG) keep their shape. */}}
+      {{/* Photos (JPEG) are cropped to 16:9; diagrams (PNG) and CAD/photo pairs keep their shape. */}}
+      {{ $cad := "" }}
+      {{ with $page.Params.cad }}{{ $cad = $page.Resources.GetMatch . }}{{ end }}
       {{ $t := .Fill "1200x675 Center webp q85" }}
-      {{ if eq .MediaType.SubType "png" }}{{ $t = .Resize (printf "%dx webp q90" (int (math.Min .Width 1200))) }}{{ end }}
-      <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+      {{ if or $cad (eq .MediaType.SubType "png") }}{{ $t = .Resize (printf "%dx webp q90" (int (math.Min .Width 1200))) }}{{ end }}
+      {{ if $cad }}
+        {{ $c := $cad.Fill (printf "%dx%d Center webp q90" $t.Width $t.Height) }}
+        <span class="swap">
+          <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+          <img class="swap-cad" src="{{ $c.RelPermalink }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="" loading="lazy">
+        </span>
+      {{ else }}
+        <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+      {{ end }}
     {{ end }}
     <p>{{ .Params.summary | default .Summary | plainify }}</p>
   </a>
 {{ end }}
 </div>
+<script>
+  // Touch screens cannot hover, so show the real photo once the middle of the picture is well inside the screen.
+  if (matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("show-real", e.intersectionRatio >= 0.5)),
+      { rootMargin: "0px 0px -30% 0px", threshold: 0.5 }
+    );
+    document.querySelectorAll(".swap").forEach((el) => seen.observe(el));
+  }
+</script>

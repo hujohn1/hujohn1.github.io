@@ -53,6 +53,14 @@ th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--line); text-ali
 .reel-item h2, .reel-item h3 { margin: 0 0 0.6rem; font-size: 1.4rem; font-weight: 700; color: var(--muted); }
 .reel-item:hover h2, .reel-item:hover h3 { color: #181717; }
 .reel-item img { display: block; width: 100%; }
+/* CAD on top of the real photo; it fades out on hover, or on scroll for touch screens. */
+.swap { display: block; position: relative; }
+.swap img:first-child { clip-path: inset(1px); }
+.swap .swap-cad { position: absolute; inset: 0; height: 100%; transition: opacity 0.3s; }
+.reel-item:focus-visible .swap-cad { opacity: 0; }
+.swap.show-real .swap-cad { opacity: 0; transition: opacity 0.5s 0.8s; }
+@media (hover: hover) { .reel-item:hover .swap-cad { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .swap .swap-cad { transition-duration: 0s; } }
 .reel-item p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.9rem; }
 
 /* Facts at the top of each project page. */

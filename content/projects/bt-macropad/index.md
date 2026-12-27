@@ -3,6 +3,7 @@ date = "2026-09-24"
 weight = 1
 title = "Bluetooth Macropad"
 image = "macropad-keyboard-test.jpg"
+cad = "pcb-render.png"
 summary = "Custom nRF52840 keyboard PCB running ZMK firmware."
 aliases = ["/posts/building-a-bt-macropad-with-the-nrf52840plus/"]
 description = "Bluetooth macropad with a custom PCB, designed in KiCad around the Seeed XIAO nRF52840 Plus and running ZMK firmware."
