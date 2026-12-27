@@ -1,7 +1,7 @@
 +++
 title = "Kinova Pick-and-Place Conveyor"
 date = "2026-04-29"
-weight = 3
+weight = 2
 image = "rviz-marker.png"
 summary = "ROS 2 and Gazebo simulation: robot arm, conveyor and OpenCV block detection."
 description = "ROS 2 and Gazebo simulation of a Kinova Gen3 Lite picking five block sizes off a conveyor, with a separate OpenCV block detector on a UR5e."

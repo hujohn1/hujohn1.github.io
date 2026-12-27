@@ -4,7 +4,7 @@
 <div class="posts-list">
 {{ range where (.Pages.ByDate.Reverse) ".Params.private" "!=" true }}
   <div class="post">
-    <div class="date">{{ .Date | time.Format ":date_medium" }}</div>
+    <div class="muted">{{ .Date | time.Format ":date_medium" }}</div>
     <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 240 "…" }}{{ end }} <a href="{{ .RelPermalink }}" aria-label="Read more: {{ .Title }}">Read more</a></p>
   </div>

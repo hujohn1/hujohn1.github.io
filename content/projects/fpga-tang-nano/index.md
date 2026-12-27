@@ -4,6 +4,7 @@ image = "tang-nano-20k-pinout.png"
 summary = "Verilog on the Tang Nano 20K (Gowin GW2AR-18)."
 date = "2026-03-03"
 weight = 7
+hideFromHome = true
 description = "First steps in Verilog on a Sipeed Tang Nano 20K: LUTs, clocked logic, pin constraints and a one-second LED blink."
 period = "March 2026"
 role = "Solo project"

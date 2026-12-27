@@ -8,13 +8,10 @@
     <link rel="canonical" href="{{ .Permalink }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="{{ if .Params.noindex }}noindex,follow{{ else }}all,follow{{ end }}">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ "hugo-theme-console/css/terminal-0.7.4.min.css" | absURL }}">
-    <link rel="stylesheet" href="{{ "hugo-theme-console/css/animate-4.1.1.min.css" | absURL }}">
-    <link rel="stylesheet" href="{{ "hugo-theme-console/css/console.css" | absURL }}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
     {{ with resources.Get "css/custom.css" }}
       {{ $css := . | minify | fingerprint }}
       <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
@@ -27,45 +24,25 @@
     {{- partial "twitter_cards.html" . -}}
     {{- partial "header.html" . -}}
 </head>
-{{ $bg := resources.Get "images/background.jpg" }}
-<body{{ with $bg }}{{ $b := .Resize "2000x webp q75" }} style="--bg-image: url('{{ $b.RelPermalink }}')"{{ end }}>
-  <div class="site">
-    <aside class="sidebar">
-      <div class="sidebar-photo-wrap">
-        {{ with resources.Get "images/sidebar-alt.jpg" }}
-          {{ $img := .Fill "360x360 Center webp q90" }}
-          <a href="{{ "/" | relURL }}" aria-label="John Hu, home page"><img class="sidebar-photo" src="{{ $img.RelPermalink }}" alt=""{{ with $.Site.Params.photoCredit }} title="Image: {{ . }}"{{ end }}></a>
-        {{ end }}
-        {{ with .Site.Params.photoCredit }}
-          <p class="photo-credit">Image: {{ with $.Site.Params.photoCreditURL }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Site.Params.photoCredit }}</a>{{ else }}{{ . }}{{ end }}</p>
-        {{ end }}
-      </div>
-      <blockquote class="sidebar-quote">
-        <p>“Man is nothing else but what he makes of himself.”</p>
-        <cite>Jean-Paul Sartre</cite>
-      </blockquote>
-      <a class="sidebar-title" href="{{ "/" | relURL }}">johnhu.ca</a>
+<body>
+  <header class="site-header">
+    {{ if .IsHome }}<h1 class="site-name">{{ .Site.Title }}</h1>{{ else }}<p class="site-name"><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></p>{{ end }}
+    <p class="site-role">{{ .Site.Params.role }}</p>
+    <p class="site-place">{{ .Site.Params.place }}</p>
+    <nav class="site-nav" aria-label="Main">
       <ul>
         {{ $current := .RelPermalink }}
         {{ range .Site.Params.navlinks }}
           {{ $url := .url | relURL }}
-          <li><a href="{{ $url }}"{{ if hasPrefix $current $url }} class="active"{{ end }}>{{ .name }}</a></li>
+          {{ $active := or (eq $current $url) (and (ne .url "/") (hasPrefix $current $url)) (and (eq .url "/") (hasPrefix $current ("/projects/" | relURL))) }}
+          <li><a href="{{ $url }}"{{ if $active }} class="active"{{ end }}{{ if eq $current $url }} aria-current="page"{{ end }}>{{ .name }}</a></li>
         {{ end }}
       </ul>
-      {{ with .Site.Params.sociallinks }}
-        <p class="sidebar-heading">Find me on</p>
-        <ul>
-          {{ range . }}
-            <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></li>
-          {{ end }}
-        </ul>
-      {{ end }}
-    </aside>
-
-    <main class="content {{ .Site.Params.animateStyle }}">
-      {{ block "main" . }}{{ end }}
-      {{ partial "footer.html" . }}
-    </main>
-  </div>
+    </nav>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
 </body>
 </html>

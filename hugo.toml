@@ -12,16 +12,16 @@ disableKinds = ["taxonomy", "term"]
 [params]
   homeTitle = "John Hu — Electrical Engineering, Duke University"
   description = "John Hu is an ECE student at Duke University (class of 2028) working on power electronics, motor control and PCB design."
-  animateStyle = "animate-fade-up"
-  titleCutting = true
-
-  # Credit shown under the sidebar picture. Paste the original post link into photoCreditURL.
-  photoCredit = "Still from Serial Experiments Lain (1998), Triangle Staff"
-  photoCreditURL = ""
+  role = "Electrical Engineering Student"
+  place = "Duke University"
 
 [[params.navlinks]]
   name = "Projects"
-  url = "/projects/"
+  url = "/"
+
+[[params.navlinks]]
+  name = "About"
+  url = "/about/"
 
 [[params.navlinks]]
   name = "Posts"
@@ -34,6 +34,9 @@ disableKinds = ["taxonomy", "term"]
 [[params.navlinks]]
   name = "Resume"
   url = "/resume/"
+
+[markup.highlight]
+  style = "github"
 
 [markup.goldmark.renderer]
   unsafe = true

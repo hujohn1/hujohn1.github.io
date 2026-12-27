@@ -1,12 +1,12 @@
-{{/* Grid of captioned photos. Pass a list of photo pages. */}}
-<div class="image-grid">
+{{/* Photos, one per row. Pass a list of photo pages. */}}
+<div class="reel">
 {{ range $page := . }}
   {{ with $page.Resources.GetMatch $page.Params.image }}
-  {{ $t := .Resize "600x webp" }}
-  <a href="{{ $page.RelPermalink }}">
-    <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy" class="img-responsive">
-    <span class="photo-title">{{ $page.Title }}</span>
-    <span class="photo-date">{{ $page.Date | time.Format ":date_medium" }}</span>
+  {{ $t := .Resize "1200x webp q85" }}
+  <a class="reel-item" href="{{ $page.RelPermalink }}">
+    <h2>{{ $page.Title }}</h2>
+    <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+    <p>{{ $page.Date | time.Format ":date_medium" }}</p>
   </a>
   {{ end }}
 {{ end }}

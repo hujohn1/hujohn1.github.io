@@ -1,0 +1,21 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+
+<h2>Timeline</h2>
+<ol class="timeline">
+  {{ range hugo.Data.timeline.items }}
+  <li class="timeline-item">
+    <span class="timeline-date">{{ .date }}</span>
+    <span class="timeline-title">{{ .title }}</span>
+    <span class="timeline-org">{{ .org }}</span>
+    {{ with .note }}<span class="timeline-note">{{ . }}</span>{{ end }}
+  </li>
+  {{ end }}
+</ol>
+
+<h2>Skills</h2>
+{{ range hugo.Data.skills.groups }}
+<p><strong>{{ .name }}:</strong> {{ range $i, $s := .items }}{{ if $i }}, {{ end }}{{ $s.name }}{{ end }}</p>
+{{ end }}
+{{ end }}

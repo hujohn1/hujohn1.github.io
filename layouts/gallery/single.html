@@ -1,6 +1,6 @@
 {{ define "main" }}
 <h1>{{ .Page.Title }}</h1>
-<p class="post-dates">{{ .Date | time.Format ":date_medium" }}</p>
+<p class="muted">{{ .Date | time.Format ":date_medium" }}</p>
 
 {{ with .Params.video }}
     {{ with $.Page.Resources.GetMatch . }}

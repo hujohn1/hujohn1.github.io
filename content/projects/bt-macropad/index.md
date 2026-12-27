@@ -1,6 +1,6 @@
 +++
 date = "2026-09-24"
-weight = 2
+weight = 1
 title = "Bluetooth Macropad"
 image = "macropad-keyboard-test.jpg"
 summary = "Custom nRF52840 keyboard PCB running ZMK firmware."
