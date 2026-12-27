@@ -96,7 +96,7 @@ th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--line); text-ali
     .site-name { font-size: 2rem; }
     .site-role { font-size: 1.1rem; }
     .site-place { font-size: 1rem; }
-    .site-nav a { padding: 0 0.6rem; font-size: 0.7rem; }
+    .site-nav a { padding: 0 0.28rem; font-size: 0.65rem; }
     .timeline::before { left: 5px; }
     .timeline-item, .timeline-item:nth-child(even) { width: auto; margin-left: 0; padding: 0 0 0 1.5rem; text-align: left; }
     .timeline-item::before, .timeline-item:nth-child(even)::before { left: 0; right: auto; }
