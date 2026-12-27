@@ -4,7 +4,17 @@ title = "About"
 description = "About John Hu, ECE student at Duke University."
 +++
 
-Third-year ECE student @ Duke University hailing from Toronto (B.S.E. Electrical and Computer Engineering, May 2028), with demonstrated experience in analog power and circuit design. I am the president of Duke Hyperloop, where we are developing a concept Hyperloop system controller capable of levitating an open-loop unstable pod. I am a humanist and an individualist.
+ECE student in my third year at Duke University, focused on power electronics and analog circuit design. I am the president of Duke's Hyperloop club, where we are developing a concept Hyperloop system controller capable of levitating an open-loop unstable pod. I am excited about future applications in neuromorphic computing and eVTOLs.
+
+I am a humanist and an individualist: I think technology should serve people, and that a person matters more than any system they belong to.
+
+## Details
+
+- Hometown: Toronto, CA
+- Symbol: Cancer
+- MBTI: INTP
+- Favorite prime: 23
+- Favorite chip: 74LS series
 
 ## Stuff I like
 
