@@ -14,7 +14,3 @@ Third-year ECE student @ Duke University hailing from Toronto (B.S.E. Electrical
 - Messing around in FL Studio
 - Playing Mendelssohn
 - Doing a DFS through the depths of Wikipedia
-
-## Contact
-
-Feel free to send me a message about anything: [johnhu1235@gmail.com](mailto:johnhu1235@gmail.com)
